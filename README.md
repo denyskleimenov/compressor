@@ -4,6 +4,8 @@
 
 Shrink PDFs and images directly in Finder. Choose a maximum file size for an upload, or compress in one click without resizing. Your original stays untouched.
 
+<img src="assets/quick-actions.png" width="452" alt="Finder’s Quick Actions menu showing Compress Automatically and Compress to Size…">
+
 **Compression runs locally.** No account, uploads, or network connection are needed after installation. If you keep files in iCloud Drive, Dropbox, or another synced folder, that service may still sync both copies.
 
 ## Install
