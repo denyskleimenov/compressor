@@ -15,7 +15,7 @@ subprocess.run([python, "-m", "pip", "install", "-r", root / "requirements.txt"]
 shutil.copy2(root / "compress.py", engine)
 name = "Compress Automatically"
 service = dict(NSMenuItem={"default": name}, NSMessage="runWorkflowAsService",
-               NSIconName="NSActionTemplate", NSSendFileTypes=["com.adobe.pdf", "public.image"],
+               NSSendFileTypes=["com.adobe.pdf", "public.image"],
                NSSendTypes=["NSFilenamesPboardType"], NSRequiredContext={"NSApplicationIdentifier": "com.apple.finder"})
 params = dict(shell="/bin/zsh", inputMethod=1, source="", CheckedForUserDefaultShell=True,
               COMMAND_STRING='d="$HOME/Library/Application Support/LocalCompressor"\nexec "$d/env/bin/python" -I "$d/compress.py" --finder "$@"')
@@ -30,7 +30,7 @@ action = dict(ActionBundlePath="/System/Library/Automator/Run Shell Script.actio
 meta = dict(applicationBundleIDsByPath={"/System/Library/CoreServices/Finder.app": "com.apple.finder"},
             applicationPaths=["/System/Library/CoreServices/Finder.app"],
             workflowTypeIdentifier="com.apple.Automator.servicesMenu", presentationMode=11,
-            systemImageName="NSActionTemplate", useAutomaticInputType=False)
+            useAutomaticInputType=False)
 for prefix in ("", "service"):
     for key, value in dict(inputTypeIdentifier="com.apple.Automator.fileSystemObject",
                            outputTypeIdentifier="com.apple.Automator.nothing", processesInput=False).items():
@@ -38,7 +38,12 @@ for prefix in ("", "service"):
 workflow = dict(AMDocumentVersion="2", actions=[dict(action=action, isViewVisible=1)],
                 connectors={}, workflowMetaData=meta)
 command = params["COMMAND_STRING"]
-for title, flag in [(name, ""), ("Compress to Size…", "--ask")]:
+for title, flag, icon in [
+    (name, "", "NSSmartBadgeTemplate"),
+    ("Compress to Size…", "--ask", "NSFullScreenExitTemplate"),
+]:
+    service["NSIconName"] = icon
+    meta["systemImageName"] = icon
     folder = library / "Services" / (title + ".workflow") / "Contents"
     folder.mkdir(parents=True, exist_ok=True)
     service["NSMenuItem"]["default"] = title
